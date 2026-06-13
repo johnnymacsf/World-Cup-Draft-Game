@@ -13,7 +13,7 @@ Create your own starting 11 to compete in the World Cup and see how you do!
 - **React** - UI components
 - **Next.js** - frontend and API routes
 - **PostgreSQL**
-- **Python** - to seed player data from CSV
+- **Python** - Using pandas and psycopg2 to seed player data from CSV
 - **Prisma** - ORM and migrations
 - **Tailwind CSS** - styling
 
