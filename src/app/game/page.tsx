@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 
 import { formations } from "../lib/formations"
@@ -25,7 +25,7 @@ type FilledSlot = {
   player: Player | null
 }
 
-export default function GamePage() {
+function GamePageContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const formationName = searchParams.get("formation") ?? "4-3-3";
@@ -147,7 +147,7 @@ export default function GamePage() {
                                 onClick={handleReroll}
                                 className="bg-yellow-600 hover:bg-yellow-400 text-white font-bold px-6 py-3 rounded-xl transition-colors"
                             >
-                                {rerollAvailable ? "Reroll" : "Reroll used"}
+                                Reroll
                             </button>
                             )}
                             <PlayerList
@@ -162,5 +162,13 @@ export default function GamePage() {
                 </div>
             </div>
         </main>
+    )
+}
+
+export default function GamePage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-green-950 text-white flex items-center justify-center text-xl">Loading...</div>}>
+            <GamePageContent />
+        </Suspense>
     )
 }

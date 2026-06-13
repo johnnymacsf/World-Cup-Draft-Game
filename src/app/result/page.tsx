@@ -1,11 +1,12 @@
 "use client"
 
+import { Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { calculateResult, average } from "../lib/game"
 import { FilledSlot } from "../lib/types"
 import { formations } from "../lib/formations"
 
-export default function ResultPage() {
+function ResultPageContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -28,25 +29,25 @@ export default function ResultPage() {
         <main className="min-h-screen bg-green-950 text-white flex flex-col items-center justify-center p-6">
             <div className="max-w-xl w-full flex flex-col gap-6">
                 <div className="text-center">
-                <h1 className="text-6xl font-bold">{result}</h1>
-                <p className="text-2xl text-yellow-400 mt-2">{message}</p>
-                <p className="text-green-400 mt-2 text-2xl">Team score: {score} · Avg rating: {averageRating}</p>
+                    <h1 className="text-6xl font-bold">{result}</h1>
+                    <p className="text-2xl text-yellow-400 mt-2">{message}</p>
+                    <p className="text-green-400 mt-2 text-2xl">Team score: {score} · Avg rating: {averageRating}</p>
                 </div>
 
                 <div className="bg-green-900 rounded-xl p-4 flex flex-col gap-2">
-                <h2 className="text-lg font-medium text-green-300 uppercase tracking-wide mb-2 text-center">Your squad</h2>
-                {slots.map((s, i) => (
-                    <div key={i} className="flex items-center gap-3 p-3 rounded-lg border border-green-700 bg-green-800">
-                    <span className="text-xs font-bold w-10 text-green-400">{s.slot.label}</span>
-                    <div className="flex items-center justify-between w-full">
-                        <div className="flex flex-col">
-                        <span className="text-sm font-medium">{s.player?.name}</span>
-                        <span className="text-xs text-green-400">{s.player?.nation}</span>
+                    <h2 className="text-lg font-medium text-green-300 uppercase tracking-wide mb-2 text-center">Your squad</h2>
+                    {slots.map((s, i) => (
+                        <div key={i} className="flex items-center gap-3 p-3 rounded-lg border border-green-700 bg-green-800">
+                            <span className="text-xs font-bold w-10 text-green-400">{s.slot.label}</span>
+                            <div className="flex items-center justify-between w-full">
+                                <div className="flex flex-col">
+                                    <span className="text-sm font-medium">{s.player?.name}</span>
+                                    <span className="text-xs text-green-400">{s.player?.nation}</span>
+                                </div>
+                                <span className="text-sm font-bold text-green-300">{s.player?.rating}</span>
+                            </div>
                         </div>
-                        <span className="text-sm font-bold text-green-300">{s.player?.rating}</span>
-                    </div>
-                    </div>
-                ))}
+                    ))}
                 </div>
 
                 <div className="flex gap-4">
@@ -63,8 +64,15 @@ export default function ResultPage() {
                         🔄 Try Again
                     </button>
                 </div>
-
             </div>
         </main>
+    )
+}
+
+export default function ResultPage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-green-950 text-white flex items-center justify-center text-xl">Loading...</div>}>
+            <ResultPageContent />
+        </Suspense>
     )
 }
